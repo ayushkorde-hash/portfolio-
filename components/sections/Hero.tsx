@@ -17,6 +17,10 @@ export default function Hero() {
       <p className="hero-role">{profile.role}</p>
       <motion.h1 initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, delay: .2 }}>I build software<br/><span>with purpose.</span></motion.h1>
       <motion.p className="hero-intro" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .55 }}>I’m Ayush Korde, an IT engineering student exploring the space where thoughtful products, full-stack engineering and applied AI meet.</motion.p>
+      <figure className="classic-quote">
+        <blockquote>“Es ist nicht genug zu wissen; man muss es auch anwenden. Es ist nicht genug zu wollen; man muss es auch tun.”</blockquote>
+        <figcaption><span>KNOWING IS NOT ENOUGH; WE MUST APPLY. WILLING IS NOT ENOUGH; WE MUST ACT.</span><b>— JOHANN WOLFGANG VON GOETHE</b></figcaption>
+      </figure>
       <motion.div className="hero-actions" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .7 }}>
         <a className="button button-light" href="#projects">Explore the work <ArrowDownRight size={16}/></a>
         <a className="text-link" href="/resume">View résumé <ArrowUpRight size={15}/></a>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -12,6 +13,10 @@ const PortalScene = dynamic(() => import("@/components/portal/PortalScene"), {
   ssr: false,
   loading: () => <div className="portal-scene-fallback" aria-hidden="true"><span/></div>,
 });
+
+const moodboardImages = [
+  "vision-poster.jpeg", "human-machine-blueprint.jpeg", "digital-circuit-brain.jpeg", "code-statue.jpeg", "pixel-creation.jpeg", "pixel-developer.jpeg", "developer-workspace.jpeg", "wireframe-developer.jpeg", "strategy-desk.jpeg", "digital-face.jpeg", "cosmic-human.jpeg", "pixel-connection.jpeg", "many-ideas.jpeg", "code-statue-wide.jpeg", "astronaut-wireframe.jpeg", "dotted-globe.jpeg", "create-without-limits.jpeg", "glitch-workstation.jpeg", "hanging-screens.jpeg", "digital-creation-hands.jpeg", "wireframe-handshake.jpeg", "human-machine-anatomy.jpeg", "starlit-builder.jpeg", "marble-starlit-face.jpeg", "digital-king.jpeg", "code-blindfold.jpeg",
+];
 
 function playEntrySound() {
   try {
@@ -95,6 +100,8 @@ export default function Portal() {
   };
 
   return <main className="portal-screen">
+    <div className="portal-moodboard" aria-hidden="true">{moodboardImages.map((image, index) => <Image key={image} src={`/images/pinterest/${image}`} alt="" width={180} height={250} loading={index < 8 ? "eager" : "lazy"} quality={40}/>)}</div>
+    <Image className="portal-vision-background" src="/images/pinterest/vision-poster.jpeg" alt="" fill priority sizes="100vw"/>
     <div className="portal-grid" aria-hidden="true"/>
     <header className="portal-header">
       <Link className="portal-brand" href="/" aria-label="Ayush Korde entry portal"><span>AK</span><i/>AYUSH KORDE</Link>
@@ -120,7 +127,7 @@ export default function Portal() {
       </div>
     </section>
 
-    <footer className="portal-footer"><span>© {new Date().getFullYear()} AYUSH KORDE</span><span>PVGCOE NASHIK <i/> SPPU <i/> EXPECTED GRADUATION {profile.graduation}</span><Link href="/home">CONTINUE WITHOUT INTRO <ArrowUpRight size={12}/></Link></footer>
+    <footer className="portal-footer"><div className="portal-footer-credit"><b className="portal-footer-mark">AK</b><span>© {new Date().getFullYear()} AYUSH KORDE · ALL RIGHTS RESERVED</span><small>DESIGNED &amp; DEVELOPED BY AYUSH KORDE</small></div><div className="portal-footer-availability"><i/> INDEPENDENT BUILDER · NASHIK, INDIA</div><Link className="portal-footer-cta" href="/home">ENTER PORTFOLIO <ArrowUpRight size={13}/></Link></footer>
 
     <AnimatePresence>{entering && <motion.div className="portal-transition" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} aria-live="polite">
       <motion.div className="transition-ring" initial={{ scale: .03, opacity: .9 }} animate={{ scale: 32, opacity: .5 }} transition={{ duration: reduceMotion ? .2 : .9, ease: [0.16, 1, 0.3, 1] }}/>
