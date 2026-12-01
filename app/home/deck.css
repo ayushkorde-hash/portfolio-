@@ -32,7 +32,7 @@
 .deck-cover-copy h1 span,.deck-about-copy h2 span,.deck-focus-copy h2 span{color:var(--deck-accent)}
 .cover-mobile-break{display:none}
 .deck-cover-subtitle{margin:28px 0 0;font-size:clamp(16px,2.1vw,27px);line-height:1.26;letter-spacing:-.03em;color:#e0dfd9}
-.deck-cover-shortcuts{display:grid;width:min(330px,100%);margin-top:18px;border-top:1px solid #ffffff45}
+.deck-cover-shortcuts{display:none;width:min(330px,100%);margin-top:18px;border-top:1px solid #ffffff45}
 .deck-cover-shortcuts a{display:grid;grid-template-columns:28px 1fr 16px;align-items:center;min-height:34px;padding:0 6px;border-bottom:1px solid #ffffff35;color:#e0dfd9;font:8px var(--font-dm-mono,monospace);letter-spacing:.13em}
 .deck-cover-shortcuts a span{color:var(--deck-accent);font-size:7px}
 .deck-cover-shortcuts a svg{justify-self:end;transition:transform .2s}
@@ -344,7 +344,7 @@
 }
 
 /* Rotating Goethe card and a compact, legible portfolio footer. */
-@media(max-width:680px){.deck-cover-shortcuts{margin-top:14px}.deck-cover-shortcuts a{min-height:38px;font-size:9px}}
+@media(max-width:680px){.deck-cover-shortcuts{display:grid;margin-top:14px}.deck-cover-shortcuts a{min-height:38px;font-size:9px}}
 .deck-cover-quote{max-width:700px;margin:13px 0 0;padding:8px 12px;border-left:2px solid var(--deck-accent);background:linear-gradient(90deg,color-mix(in srgb,var(--deck-accent) 14%,transparent),transparent 88%);}
 .deck-cover-quote-label,.deck-cover-quote-source{display:block;color:var(--deck-muted);font:7px/1.5 var(--font-dm-mono,monospace);letter-spacing:.1em}
 .deck-cover-quote-label b{color:var(--deck-accent);font-weight:500}
