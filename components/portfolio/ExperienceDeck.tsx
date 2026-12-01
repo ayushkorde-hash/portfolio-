@@ -22,6 +22,7 @@ export default function ExperienceDeck() {
   const [profileOpen, setProfileOpen] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
+  const [musicFinished, setMusicFinished] = useState(false);
   const [muted, setMuted] = useState(false);
   const [volume, setVolume] = useState(0.24);
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -86,7 +87,7 @@ export default function ExperienceDeck() {
 
   const toggleMusic = async () => {
     const audio = audioRef.current;
-    if (!audio) return;
+    if (!audio || musicFinished) return;
     if (audio.paused) {
       try { await audio.play(); setPlaying(true); setAutoplayBlocked(false); } catch { setPlaying(false); setAutoplayBlocked(true); }
     } else {
@@ -103,11 +104,11 @@ export default function ExperienceDeck() {
 
   return <main className={`experience-deck ${theme}`}>
     <div className="deck-grain" aria-hidden="true" />
-    <audio ref={audioRef} src="/audio/succession-theme.mp3" loop preload="metadata" onEnded={() => setPlaying(false)} />
+    <audio ref={audioRef} src="/audio/succession-theme.mp3" preload="metadata" onEnded={() => { setPlaying(false); setMusicFinished(true); }} />
     <header className="deck-header">
       <button className="deck-brand" type="button" onClick={() => setProfileOpen(open => !open)} aria-expanded={profileOpen} aria-controls="builder-profile"><strong>AK</strong><span />AYUSH KORDE</button>
       <nav className="deck-header-center" aria-label="Portfolio pages"><Link href="/about">ABOUT</Link><Link href="/projects">WORK</Link><Link href="/plans">PLANS</Link><Link href="/toolkit">TOOLKIT</Link><Link href="/highlights">HIGHLIGHTS</Link><Link href="/team-up">TEAM UP</Link><Link href="/hire-me">HIRE ME</Link><Link href="/contact">CONTACT</Link><span>{String(active + 1).padStart(2, "0")} / {String(panels.length).padStart(2, "0")}</span></nav>
-      <div className="deck-header-actions"><div className="deck-audio-controls"><button className="deck-audio-play" type="button" onClick={toggleMusic} aria-label={playing ? "Pause portfolio music" : "Play portfolio music"} title={playing ? "Pause music" : "Play music"}>{playing ? <Pause size={13}/> : <Play size={13}/>}</button>{autoplayBlocked && <button className="deck-audio-hint" type="button" onClick={toggleMusic}>TAP TO START</button>}<label className="deck-volume-label" htmlFor="portfolio-volume">{volume === 0 || muted ? <Volume1 size={13}/> : <Volume2 size={13}/>}</label><input id="portfolio-volume" aria-label="Music volume" type="range" min="0" max="1" step="0.01" value={volume} onChange={event => { const next = Number(event.target.value); setVolume(next); if (audioRef.current) audioRef.current.volume = next; }} /><button className="deck-audio-mute" type="button" onClick={() => { const next = !muted; setMuted(next); if (audioRef.current) audioRef.current.muted = next; }} aria-label={muted ? "Unmute music" : "Mute music"} title={muted ? "Unmute" : "Mute"}>{muted ? <VolumeX size={13}/> : <Volume2 size={13}/>}</button></div><a className="deck-resume" href="/resume">Résumé <ArrowUpRight size={13}/></a><button className="deck-theme" type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>{theme === "dark" ? <Sun size={15}/> : <Moon size={15}/>}</button></div>
+      <div className="deck-header-actions"><div className="deck-audio-controls"><button className="deck-audio-play" type="button" onClick={toggleMusic} disabled={musicFinished} aria-label={musicFinished ? "Music finished" : playing ? "Pause portfolio music" : "Play portfolio music"} title={musicFinished ? "Music finished" : playing ? "Pause music" : "Play music"}>{playing ? <Pause size={13}/> : <Play size={13}/>}</button>{autoplayBlocked && <button className="deck-audio-hint" type="button" onClick={toggleMusic}>TAP TO START</button>}<label className="deck-volume-label" htmlFor="portfolio-volume">{volume === 0 || muted ? <Volume1 size={13}/> : <Volume2 size={13}/>}</label><input id="portfolio-volume" aria-label="Music volume" type="range" min="0" max="1" step="0.01" value={volume} onChange={event => { const next = Number(event.target.value); setVolume(next); if (audioRef.current) audioRef.current.volume = next; }} /><button className="deck-audio-mute" type="button" onClick={() => { const next = !muted; setMuted(next); if (audioRef.current) audioRef.current.muted = next; }} aria-label={muted ? "Unmute music" : "Mute music"} title={muted ? "Unmute" : "Mute"}>{muted ? <VolumeX size={13}/> : <Volume2 size={13}/>}</button></div><a className="deck-resume" href="/resume">Résumé <ArrowUpRight size={13}/></a><button className="deck-theme" type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>{theme === "dark" ? <Sun size={15}/> : <Moon size={15}/>}</button></div>
     </header>
 
     {profileOpen && <aside className="deck-profile-card" id="builder-profile" aria-label="Ayush Korde profile"><div className="deck-profile-heading"><div><p className="deck-kicker">BUILDER PROFILE</p><h2>Ayush Korde</h2></div><button type="button" aria-label="Close profile" onClick={() => setProfileOpen(false)}>×</button></div><p className="deck-profile-meta">{profile.role}<br/>{profile.location}<br/>BE Information Technology · Class of {profile.graduation}</p><div className="deck-profile-contact"><a href={`mailto:${profile.email}`}>PERSONAL EMAIL <strong>{profile.email}</strong></a><a href={`mailto:${profile.collegeEmail}`}>COLLEGE EMAIL <strong>{profile.collegeEmail}</strong></a><a href="tel:+919405635470">MOBILE <strong>{profile.phone}</strong></a><p>STUDYING AT <strong>{profile.college}</strong></p></div><div className="deck-profile-socials">{socialLinks.map(link => <a href={link.href} key={link.label} target="_blank" rel="noreferrer"><span>{link.label}</span><small>{link.handle}</small><ArrowUpRight size={13}/></a>)}</div></aside>}

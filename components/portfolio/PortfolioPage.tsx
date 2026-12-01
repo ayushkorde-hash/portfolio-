@@ -35,6 +35,7 @@ const backgrounds: Record<PageKey, string> = {
 export default function PortfolioPage({ page }: { page: PageKey }) {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [playing, setPlaying] = useState(false);
+  const [musicFinished, setMusicFinished] = useState(false);
   const [blocked, setBlocked] = useState(false);
   const [muted, setMuted] = useState(false);
   const [volume, setVolume] = useState(0.24);
@@ -48,17 +49,10 @@ export default function PortfolioPage({ page }: { page: PageKey }) {
       const storedTheme = localStorage.getItem("ayush-portfolio-theme") === "light" ? "light" : "dark";
       themeFrame = window.requestAnimationFrame(() => setTheme(storedTheme));
     } catch { /* Keep dark mode. */ }
-    const player = audio.current;
-    if (player) {
-      const savedTime = Number(sessionStorage.getItem("ayush-portfolio-audio-time") || 0);
-      if (savedTime) player.currentTime = savedTime;
-      void player.play().then(() => setPlaying(true)).catch(() => setBlocked(true));
-    }
     const escape = (event: KeyboardEvent) => { if (event.key === "Escape") setProfileOpen(false); };
     window.addEventListener("keydown", escape);
     return () => {
       if (themeFrame) window.cancelAnimationFrame(themeFrame);
-      if (player && !Number.isNaN(player.currentTime)) sessionStorage.setItem("ayush-portfolio-audio-time", String(player.currentTime));
       window.removeEventListener("keydown", escape);
     };
   }, []);
@@ -76,7 +70,7 @@ export default function PortfolioPage({ page }: { page: PageKey }) {
 
   const toggleMusic = async () => {
     const player = audio.current;
-    if (!player) return;
+    if (!player || musicFinished) return;
     if (player.paused) {
       try { await player.play(); setPlaying(true); setBlocked(false); } catch { setBlocked(true); }
     } else { player.pause(); setPlaying(false); }
@@ -89,12 +83,12 @@ export default function PortfolioPage({ page }: { page: PageKey }) {
   };
 
   return <main className={`portfolio-site ${theme} portfolio-page-${page}`}>
-    <audio ref={audio} src="/audio/succession-theme.mp3" loop preload="metadata" onEnded={() => setPlaying(false)} />
+    <audio ref={audio} src="/audio/succession-theme.mp3" preload="metadata" onEnded={() => { setPlaying(false); setMusicFinished(true); }} />
     <header className="portfolio-site-header">
       <button className="portfolio-site-brand" type="button" onClick={() => setProfileOpen(value => !value)} aria-expanded={profileOpen} aria-controls="portfolio-profile"><b>AK</b><i/>AYUSH KORDE</button>
       <nav aria-label="Portfolio pages">{navigation.map(item => <Link href={item.href} key={item.key} aria-current={page === item.key ? "page" : undefined}>{item.label}</Link>)}</nav>
       <div className="portfolio-site-actions">
-        <div className="portfolio-audio"><button type="button" onClick={toggleMusic} aria-label={playing ? "Pause music" : "Play music"}>{playing ? <Pause size={14}/> : <Play size={14}/>}</button>{blocked && <button className="audio-enable" type="button" onClick={toggleMusic}>TAP TO PLAY</button>}<button type="button" onClick={() => { const next = !muted; setMuted(next); if (audio.current) audio.current.muted = next; }} aria-label={muted ? "Unmute music" : "Mute music"}>{muted ? <VolumeX size={14}/> : <Volume2 size={14}/>}</button><input aria-label="Music volume" type="range" min="0" max="1" step="0.01" value={volume} onChange={event => { const next = Number(event.target.value); setVolume(next); if (audio.current) audio.current.volume = next; }}/></div>
+        <div className="portfolio-audio"><button type="button" onClick={toggleMusic} disabled={musicFinished} aria-label={musicFinished ? "Music finished" : playing ? "Pause music" : "Play music"}>{playing ? <Pause size={14}/> : <Play size={14}/>}</button>{blocked && <button className="audio-enable" type="button" onClick={toggleMusic}>TAP TO PLAY</button>}<button type="button" onClick={() => { const next = !muted; setMuted(next); if (audio.current) audio.current.muted = next; }} aria-label={muted ? "Unmute music" : "Mute music"}>{muted ? <VolumeX size={14}/> : <Volume2 size={14}/>}</button><input aria-label="Music volume" type="range" min="0" max="1" step="0.01" value={volume} onChange={event => { const next = Number(event.target.value); setVolume(next); if (audio.current) audio.current.volume = next; }}/></div>
         <Link href="/resume" className="portfolio-resume-link">Résumé <ArrowUpRight size={13}/></Link>
         <button className="portfolio-theme-button" type="button" onClick={changeTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>{theme === "dark" ? <Sun size={15}/> : <Moon size={15}/>}</button>
       </div>

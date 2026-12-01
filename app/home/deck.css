@@ -202,8 +202,10 @@
 .deck-progress span{height:2px;margin:0}
 .deck-footer{position:relative;inset:auto;margin:0;padding:20px clamp(22px,5vw,76px);color:var(--deck-muted);border-top:1px solid var(--deck-line)}
 @media(max-width:680px){
+  .deck-content{align-items:stretch}
   .deck-header{position:sticky;top:0;height:98px;grid-template-columns:1fr auto;grid-template-rows:58px 39px;padding-inline:18px}
-  .deck-header-center{grid-column:1/-1;grid-row:2;display:flex;justify-content:space-between;gap:7px;overflow-x:auto;white-space:nowrap}
+  .deck-header-center{grid-column:1/-1;grid-row:2;display:flex;width:100%;min-width:0;justify-content:space-between;gap:7px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .deck-header-center::-webkit-scrollbar{display:none}
   .deck-header-center button,.deck-header-center a{font-size:7px}
   .deck-header-center>span{font-size:7px}
   .deck-stage{inset:auto}
@@ -283,7 +285,7 @@
 .deck-tool-num{font-size:9px}
 .deck-footer{font-size:8px}
 @media(max-width:900px){.deck-tool-group-content{grid-template-columns:135px minmax(0,1fr);gap:10px}.deck-profile-card{left:20px}}
-@media(max-width:680px){.deck-tool-group-content{grid-template-columns:1fr;gap:8px}.deck-tool-groups article{grid-template-columns:24px minmax(0,1fr);gap:8px}.deck-skill-cloud{gap:6px}.deck-profile-card{top:70px;left:12px;width:calc(100vw - 24px);padding:16px}.deck-profile-contact,.deck-profile-socials{grid-template-columns:1fr 1fr}.deck-profile-contact strong{font-size:10px}.deck-profile-socials>a{padding:7px}.deck-profile-socials>a small{font-size:7px}}
+@media(max-width:680px){.deck-tool-group-content{grid-template-columns:1fr;gap:8px}.deck-tool-groups article{grid-template-columns:24px minmax(0,1fr);gap:8px}.deck-skill-cloud{flex-wrap:wrap;overflow:visible;white-space:normal;scrollbar-width:none;gap:6px}.deck-skill-chip{flex:0 0 auto}.deck-profile-card{top:70px;left:12px;width:calc(100vw - 24px);padding:16px}.deck-profile-contact,.deck-profile-socials{grid-template-columns:1fr 1fr}.deck-profile-contact strong{font-size:10px}.deck-profile-socials>a{padding:7px}.deck-profile-socials>a small{font-size:7px}}
 .deck-plan-facts{display:grid;gap:6px;padding-top:10px;border-top:1px solid var(--deck-line);color:var(--deck-muted);font-size:9px;line-height:1.45}
 .deck-plan-facts span{display:flex;gap:7px}
 .deck-plan-facts b{min-width:66px;color:var(--deck-dim);font:7px var(--font-dm-mono,monospace);letter-spacing:.08em}
@@ -315,6 +317,16 @@
   .deck-plan-payment{grid-template-columns:1fr;gap:17px;padding:18px}
   .deck-service-fit>div span{font-size:8px}
   .deck-all-repos{display:grid}
+}
+
+@media(max-width:350px){
+  .deck-header{padding-inline:10px;column-gap:6px}
+  .deck-audio-controls{gap:0;padding-inline:2px}
+  .deck-audio-controls input,.deck-volume-label{display:none}
+  .deck-audio-controls button{width:17px}
+  .deck-header-actions{min-width:0;gap:3px}
+  .deck-header-actions .deck-resume{padding-inline:5px;font-size:6px}
+  .deck-header-actions .deck-theme{width:30px}
 }
 
 /* Rotating Goethe card and a compact, legible portfolio footer. */
